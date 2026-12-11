@@ -23,6 +23,10 @@ def settings():
         values[key] = os.environ.get(variable, values[key]).strip()
     with closing(admin.connect()) as db:
         values.update(db.execute('SELECT name,value FROM site_settings'))
+    # Variáveis do Render prevalecem sobre configurações antigas salvas no banco.
+    for key, variable in ENV.items():
+        if variable in os.environ:
+            values[key] = os.environ[variable].strip()
     return values
 
 
