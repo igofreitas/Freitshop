@@ -1,0 +1,37 @@
+FREITSHOP - PACOTE DE APLICACAO DA POLITICA DE PRIVACIDADE E ADSENSE
+
+O que este pacote prepara
+- Publica a politica recebida em /privacidade.
+- Inclui no texto da politica a divulgacao de cookies de publicidade do Google AdSense e links para as preferencias de anuncios.
+- Mostra o link da politica no rodape do FreitShop.
+- Faz as variaveis do Render terem precedencia sobre valores antigos salvos no banco administrativo.
+- Preserva os anuncios DESATIVADOS ate a revisao e aprovacao da conta.
+
+Como aplicar
+1. Baixe e extraia este ZIP.
+2. Copie privacidade.html e aplicar_adsense_freitshop.py para a raiz do repositorio Freitshop (a pasta onde estao server.py, index.html e site_management.py).
+3. Abra um terminal nessa pasta e execute:
+     python aplicar_adsense_freitshop.py
+4. Confira os quatro arquivos alterados/adicionados:
+     server.py
+     index.html
+     site_management.py
+     privacidade.html
+5. Faça commit e push para a branch main do repositorio igofreitas/Freitshop.
+6. O Render esta configurado para deploy automatico da branch main. Depois do deploy, teste:
+     https://freitshop.onrender.com/privacidade
+     https://freitshop.onrender.com/ads.txt
+     https://freitshop.onrender.com/api/site-config
+
+Variaveis que ja foram salvas no Render
+ADSENSE_CLIENT=ca-pub-3439515702803270
+ADSENSE_SLOT=4601556450
+ADSENSE_ENABLED=false
+PRIVACY_URL=https://freitshop.onrender.com/privacidade
+
+Importante
+- ADSENSE_ENABLED permanece false de proposito. Nao ative ate a aprovacao do site no AdSense e a revisao das configuracoes de privacidade/consentimento.
+- O PDF recebido nao informa um endereco de e-mail na secao 11. A pagina publicada sinaliza essa ausencia; adicione um e-mail real de contato antes de considerar a politica finalizada.
+- A politica reproduz as secoes fornecidas no PDF e adiciona a divulgacao de cookies de publicidade exigida pelo Google para sites que exibem anuncios.
+- O pacote nao instala uma CMP (plataforma de gestao de consentimento). Para anuncios personalizados a visitantes do EEE, Reino Unido ou Suica, o Google exige uma CMP certificada integrada ao TCF. Configure a opcao adequada no AdSense/Privacy & messaging ou com um fornecedor certificado.
+- Nenhum anuncio e clique foi simulado. Nunca clique nos proprios anuncios nem incentive terceiros a clicar.
