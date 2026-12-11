@@ -223,7 +223,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(400, {'error':'Digite entre 2 e 160 caracteres.'}); return
             status, data=search(query)
             self.send_json(status,data); return
-        files={'/acessos':('visits.html','text/html; charset=utf-8'),'/visits.js':('visits.js','text/javascript; charset=utf-8'),'/counter.js':('counter.js','text/javascript; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8'),'/feedback.js':('feedback.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/index.html':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8')}
+        files={'/privacidade':('privacidade.html','text/html; charset=utf-8'),'/privacidade/':('privacidade.html','text/html; charset=utf-8'),'/privacidade.html':('privacidade.html','text/html; charset=utf-8'),'/acessos':('visits.html','text/html; charset=utf-8'),'/visits.js':('visits.js','text/javascript; charset=utf-8'),'/counter.js':('counter.js','text/javascript; charset=utf-8'),'/admin.js':('admin.js','text/javascript; charset=utf-8'),'/feedback.js':('feedback.js','text/javascript; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/index.html':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8')}
         if parsed.path not in files:
             self.send_json(404,{'error':'Não encontrado.'}); return
         filename, mime=files[parsed.path]
